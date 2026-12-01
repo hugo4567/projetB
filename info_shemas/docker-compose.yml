@@ -1,0 +1,26 @@
+services:
+  excalidraw:
+    image: excalidraw-proxy:latest
+    container_name: excalidraw
+    ports:
+      - "5000:80"
+    volumes:
+      - ./nginx-fix.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - excalidraw-storage
+      - excalidraw-room
+    restart: unless-stopped
+
+  excalidraw-storage:
+    image: kiliandeca/excalidraw-storage-backend:latest
+    container_name: excalidraw-storage
+    environment:
+      - STORAGE_URI=sqlite:///data/excalidraw.sqlite
+    volumes:
+      - ./excalidraw-data:/data
+    restart: unless-stopped
+
+  excalidraw-room:
+    image: excalidraw/excalidraw-room:latest
+    container_name: excalidraw-room
+    restart: unless-stopped

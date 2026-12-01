@@ -1,0 +1,10 @@
+Voici la table finale :
+STATE  (id, libelle) (peut etre un prof ou ETU)
+    • TEAM ( id, name, coin)
+    • USER → STUDENT (id, nom, prenom, email,state_id, $ team_id, skill_name )
+    • SKILL ( name, couleur , level, icone)
+    • MARK ( mark, $activity_id) (clé etranger et primaire)
+    • ROOM ( batiment,  numero)
+    • SESSION ( id, date_debut, date_fin, $ (batiment, numero) )
+    • ACTIVITY ( id, titre, description, $session_id)
+    • PERIOD ( titre, startDate, endDAte,color)
